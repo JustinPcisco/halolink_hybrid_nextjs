@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background: #0a0a0a;
+  color: #e4e4e7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle top glow — brand halo */
+body::before {
+  content: "";
+  position: fixed;
+  top: -320px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(247, 181, 0, 0.10) 0%,
+    rgba(247, 181, 0, 0.05) 40%,
+    transparent 70%
+  );
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Film grain overlay — fixed, no repaints on scroll */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+/* PRIMARY BUTTON */
+.halo-button {
+  background: linear-gradient(135deg, #FFD766 0%, #FFCC33 40%, #F7B500 100%);
+  color: #0a0a0a;
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  text-decoration: none;
+}
+
+.halo-button:hover {
+  box-shadow: 0 8px 32px rgba(247, 181, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.halo-button:active {
+  transform: scale(0.98) translateY(0);
+}
+
+/* GHOST BUTTON */
+.halo-button-ghost {
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-block;
+  background: transparent;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.halo-button-ghost:hover {
+  border-color: rgba(247, 181, 0, 0.25);
+  color: #FFD766;
+  background: rgba(247, 181, 0, 0.04);
+  box-shadow: 0 0 20px -8px rgba(247, 181, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.halo-button-ghost:active {
+  transform: scale(0.98);
+}
+
+/* CARD GRADIENT */
+.halo-card {
+  background: linear-gradient(
+    180deg,
+    rgba(247, 181, 0, 0.04) 0%,
+    rgba(10, 10, 10, 1) 60%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* GLASS SURFACE */
+.glass-surface {
+  background: rgba(17, 17, 17, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 40px -15px rgba(0, 0, 0, 0.3);
+}
+
+/* ACCENT UNDERLINE */
+.halo-underline {
+  background: linear-gradient(90deg, #F7B500, #FFCC33, #FFD766);
+  height: 2px;
+  width: 100%;
+  border-radius: 999px;
+}
+
+/* FOCUS RING for inputs */
+.input-base {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(24, 24, 24, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.875rem;
+  color: #e4e4e7;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.input-base::placeholder {
+  color: rgba(113, 113, 122, 0.6);
+}
+
+.input-base:focus {
+  outline: none;
+  border-color: rgba(247, 181, 0, 0.3);
+  box-shadow:
+    0 0 0 3px rgba(247, 181, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* SELECTION */
+::selection {
+  background: rgba(247, 181, 0, 0.2);
+  color: #ffffff;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.12);
+}

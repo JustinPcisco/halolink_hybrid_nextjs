@@ -1,0 +1,98 @@
+# ------------------------------
+# Node
+# ------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+.pnpm-store/
+
+# ------------------------------
+# Next.js
+# ------------------------------
+.next/
+out/
+dist/
+.next/static/
+.next/cache/
+
+# ------------------------------
+# Build output
+# ------------------------------
+build/
+coverage/
+tmp/
+temp/
+
+# ------------------------------
+# Environment Files
+# ------------------------------
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+.env*.local
+
+# ------------------------------
+# Vercel / Deployment
+# ------------------------------
+.vercel/
+.vercel_build_output/
+
+# ------------------------------
+# Logs
+# ------------------------------
+logs/
+*.log
+*.logs
+*.pid
+*.gz
+
+# ------------------------------
+# OS / System
+# ------------------------------
+.DS_Store
+.DS_Store?
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# ------------------------------
+# IDE / Editor Files
+# ------------------------------
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.idea/
+*.iml
+
+# ------------------------------
+# Optional build caches
+# ------------------------------
+turbo/
+.cache/
+.eslintcache
+.parcel-cache
+.stylelintcache
+
+# ------------------------------
+# Testing output
+# ------------------------------
+junit.xml
+test-results/
+
+# ------------------------------
+# Misc
+# ------------------------------
+*.local
+*.bak
+*.tmp
+*.temp
